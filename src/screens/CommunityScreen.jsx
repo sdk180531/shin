@@ -1,108 +1,152 @@
 import React, { useState, useMemo } from 'react';
-import { View, Text, Image, FlatList, TouchableOpacity, ScrollView, StyleSheet, StatusBar } from 'react-native';
+import { View, Text, FlatList, TouchableOpacity, ScrollView, StyleSheet, StatusBar } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { COMMUNITY_CATEGORIES, POSTS } from '../data/mock';
+import { COL, COMMUNITY_CATEGORIES, POSTS, timeAgo } from '../data/mock';
 
-function PostCard({ post }) {
-  const [liked, setLiked] = useState(false);
-  const catLabel = COMMUNITY_CATEGORIES.find(c => c.id === post.category)?.label ?? '';
+function PostCard({ post, first, liked, onLike }) {
   return (
-    <TouchableOpacity style={styles.card} activeOpacity={0.75}>
-      <View style={styles.cardMain}>
-        <View style={styles.cardLeft}>
-          <View style={styles.badge}><Text style={styles.badgeTxt}>{catLabel}</Text></View>
-          <Text style={styles.cardTitle} numberOfLines={2}>{post.title}</Text>
-          <Text style={styles.cardPreview} numberOfLines={2}>{post.preview}</Text>
-          <Text style={styles.cardMeta}>{post.location} · {post.timeAgo}</Text>
-          <View style={styles.cardStats}>
-            <TouchableOpacity style={styles.stat} onPress={() => setLiked(v => !v)}>
-              <Ionicons name={liked ? 'heart' : 'heart-outline'} size={13} color={liked ? '#FF6F0F' : '#9E9E9E'} />
-              <Text style={styles.statTxt}>{post.likes + (liked ? 1 : 0)}</Text>
-            </TouchableOpacity>
-            <View style={styles.stat}>
-              <Ionicons name="chatbubble-outline" size={13} color="#9E9E9E" />
-              <Text style={styles.statTxt}>{post.comments}</Text>
-            </View>
-          </View>
-        </View>
-        {post.image && <Image source={{ uri: post.image }} style={styles.thumb} />}
+    <View style={[s.card, first && s.cardFirst]}>
+      <View style={s.cardMeta}>
+        <View style={s.catBadge}><Text style={s.catBadgeTxt}>{post.cat}</Text></View>
+        <Text style={s.metaAuthor}>{post.author}</Text>
+        <Text style={s.metaTime}>· {timeAgo(post.timeAgo)}</Text>
       </View>
-    </TouchableOpacity>
+      <View style={s.cardBody}>
+        <View style={{ flex: 1 }}>
+          <Text style={s.cardTitle}>{post.title}</Text>
+          <Text style={s.cardPreview} numberOfLines={2}>{post.body}</Text>
+        </View>
+        <View style={[s.emojiBlock, { backgroundColor: post.bg }]}>
+          <Text style={{ fontSize: 32 }}>{post.emoji}</Text>
+        </View>
+      </View>
+      <View style={s.cardFooter}>
+        <TouchableOpacity style={s.stat} onPress={onLike}>
+          <Ionicons name={liked ? 'heart' : 'heart-outline'} size={14} color={liked ? COL.primary : COL.ink3} />
+          <Text style={[s.statTxt, liked && { color: COL.primary }]}>{post.likes + (liked ? 1 : 0)}</Text>
+        </TouchableOpacity>
+        <View style={s.stat}>
+          <Ionicons name="chatbubble-outline" size={14} color={COL.ink3} />
+          <Text style={s.statTxt}>{post.comments}</Text>
+        </View>
+        <Text style={[s.statTxt, { marginLeft: 'auto' }]}>망원동</Text>
+      </View>
+    </View>
   );
 }
 
 export default function CommunityScreen() {
   const insets = useSafeAreaInsets();
-  const [cat, setCat] = useState('all');
-  const posts = useMemo(() => cat === 'all' ? POSTS : POSTS.filter(p => p.category === cat), [cat]);
+  const [tab, setTab] = useState(0);
+  const [feed, setFeed] = useState(0);
+  const [likes, setLikes] = useState({});
+
+  const posts = tab === 0 ? POSTS : POSTS.filter(p => p.cat === COMMUNITY_CATEGORIES[tab]);
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top }]}>
-      <StatusBar barStyle="dark-content" backgroundColor="#fff" />
-      <View style={styles.header}>
-        <Text style={styles.headerTitle}>동네생활</Text>
-        <TouchableOpacity style={styles.hBtn}><Ionicons name="search-outline" size={24} color="#1D1D1D" /></TouchableOpacity>
+    <View style={[s.container, { paddingTop: insets.top, backgroundColor: COL.bg }]}>
+      <StatusBar barStyle="dark-content" backgroundColor={COL.bg} />
+
+      {/* 헤더 */}
+      <View style={s.header}>
+        <TouchableOpacity style={s.locationBtn}>
+          <Text style={s.locationTxt}>망원동</Text>
+          <Ionicons name="chevron-down" size={18} color={COL.ink} />
+        </TouchableOpacity>
+        <View style={{ flexDirection: 'row', gap: 2 }}>
+          <TouchableOpacity style={s.iconBtn}><Ionicons name="search-outline" size={22} color={COL.ink} /></TouchableOpacity>
+          <TouchableOpacity style={s.iconBtn}><Ionicons name="notifications-outline" size={22} color={COL.ink} /></TouchableOpacity>
+        </View>
       </View>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.catRow}>
-        {COMMUNITY_CATEGORIES.map(c => (
-          <TouchableOpacity key={c.id} style={[styles.chip, cat === c.id && styles.chipOn]} onPress={() => setCat(c.id)}>
-            <Text style={[styles.chipTxt, cat === c.id && styles.chipTxtOn]}>{c.label}</Text>
-          </TouchableOpacity>
-        ))}
+
+      {/* 카테고리 탭 (underline style) */}
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.tabRow}>
+        {COMMUNITY_CATEGORIES.map((c, i) => {
+          const on = i === tab;
+          return (
+            <TouchableOpacity key={i} style={s.tabItem} onPress={() => setTab(i)}>
+              <Text style={[s.tabTxt, on && s.tabTxtOn]}>{c}</Text>
+              {on && <View style={s.tabIndicator} />}
+            </TouchableOpacity>
+          );
+        })}
       </ScrollView>
-      <View style={styles.divider} />
+      <View style={{ height: 1, backgroundColor: COL.lineSoft }} />
+
+      {/* 피드 전환 */}
+      <View style={s.feedSwitch}>
+        <View style={{ flexDirection: 'row', gap: 4 }}>
+          {['추천', '최신'].map((label, i) => {
+            const on = i === feed;
+            return (
+              <TouchableOpacity key={i} style={[s.feedBtn, on && s.feedBtnOn]} onPress={() => setFeed(i)}>
+                <Text style={[s.feedBtnTxt, on && s.feedBtnTxtOn]}>{label}</Text>
+              </TouchableOpacity>
+            );
+          })}
+        </View>
+        <TouchableOpacity style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+          <Ionicons name="options-outline" size={14} color={COL.ink2} />
+          <Text style={{ fontSize: 12.5, color: COL.ink2 }}>필터</Text>
+        </TouchableOpacity>
+      </View>
+
       <FlatList
         data={posts}
         keyExtractor={p => p.id}
         renderItem={({ item, index }) => (
-          <>
-            <PostCard post={item} />
-            {index < posts.length - 1 && <View style={styles.divider} />}
-          </>
+          <PostCard
+            post={item}
+            first={index === 0}
+            liked={!!likes[item.id]}
+            onLike={() => setLikes(prev => ({ ...prev, [item.id]: !prev[item.id] }))}
+          />
         )}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 100 }}
-        ListEmptyComponent={
-          <View style={styles.empty}>
-            <Ionicons name="newspaper-outline" size={48} color="#E0E0E0" />
-            <Text style={styles.emptyTxt}>게시글이 없어요</Text>
-          </View>
-        }
+        ListEmptyComponent={<View style={s.empty}><Text style={{ fontSize: 36 }}>📭</Text><Text style={s.emptyTxt}>게시글이 없어요</Text></View>}
       />
-      <TouchableOpacity style={styles.fab}>
-        <Ionicons name="pencil" size={18} color="#fff" />
-        <Text style={styles.fabTxt}>글쓰기</Text>
+
+      {/* FAB */}
+      <TouchableOpacity style={s.fab}>
+        <Ionicons name="add" size={26} color="#fff" />
       </TouchableOpacity>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#fff' },
-  header: { height: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: '#E5E5E5' },
-  headerTitle: { fontSize: 17, fontWeight: '700', color: '#1D1D1D' },
-  hBtn: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
-  catRow: { paddingHorizontal: 16, paddingVertical: 10, gap: 8 },
-  chip: { paddingHorizontal: 14, paddingVertical: 7, borderRadius: 20, borderWidth: 1.2, borderColor: '#E0E0E0' },
-  chipOn: { borderColor: '#FF6F0F', backgroundColor: '#FFF4EE' },
-  chipTxt: { fontSize: 13, color: '#757575', fontWeight: '500' },
-  chipTxtOn: { color: '#FF6F0F', fontWeight: '700' },
-  divider: { height: 1, backgroundColor: '#F5F5F5' },
-  card: { padding: 16 },
-  cardMain: { flexDirection: 'row', gap: 12 },
-  cardLeft: { flex: 1, gap: 4 },
-  badge: { alignSelf: 'flex-start', backgroundColor: '#F5F5F5', borderRadius: 4, paddingHorizontal: 8, paddingVertical: 3 },
-  badgeTxt: { fontSize: 11, fontWeight: '600', color: '#757575' },
-  cardTitle: { fontSize: 15, fontWeight: '700', color: '#1D1D1D', lineHeight: 21 },
-  cardPreview: { fontSize: 14, color: '#757575', lineHeight: 20 },
-  cardMeta: { fontSize: 12, color: '#BDBDBD', marginTop: 2 },
-  cardStats: { flexDirection: 'row', gap: 10, marginTop: 4 },
-  stat: { flexDirection: 'row', alignItems: 'center', gap: 3 },
-  statTxt: { fontSize: 12, color: '#9E9E9E' },
-  thumb: { width: 80, height: 80, borderRadius: 8, backgroundColor: '#F5F5F5' },
+const s = StyleSheet.create({
+  container: { flex: 1 },
+  header: { height: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16 },
+  locationBtn: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  locationTxt: { fontSize: 19, fontWeight: '800', color: COL.ink, letterSpacing: -0.5 },
+  iconBtn: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
+  tabRow: { paddingHorizontal: 12, paddingBottom: 0 },
+  tabItem: { paddingHorizontal: 8, paddingVertical: 10, position: 'relative' },
+  tabTxt: { fontSize: 14, fontWeight: '500', color: COL.ink3 },
+  tabTxtOn: { color: COL.ink, fontWeight: '700' },
+  tabIndicator: { position: 'absolute', bottom: 0, left: 8, right: 8, height: 2.5, backgroundColor: COL.ink, borderRadius: 2 },
+  feedSwitch: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 10 },
+  feedBtn: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: 6 },
+  feedBtnOn: { backgroundColor: COL.primarySoft },
+  feedBtnTxt: { fontSize: 13, fontWeight: '500', color: COL.ink2 },
+  feedBtnTxtOn: { color: COL.primaryDark, fontWeight: '700' },
+  card: { padding: 16, borderTopWidth: 1, borderTopColor: COL.lineSoft },
+  cardFirst: { borderTopWidth: 0 },
+  cardMeta: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 10 },
+  catBadge: { backgroundColor: COL.primarySoft, borderRadius: 4, paddingHorizontal: 8, paddingVertical: 2 },
+  catBadgeTxt: { fontSize: 11, fontWeight: '700', color: COL.primaryDark },
+  metaAuthor: { fontSize: 12, color: COL.ink3 },
+  metaTime: { fontSize: 12, color: COL.ink3 },
+  cardBody: { flexDirection: 'row', gap: 12 },
+  cardTitle: { fontSize: 15, fontWeight: '700', color: COL.ink, lineHeight: 21, letterSpacing: -0.3 },
+  cardPreview: { fontSize: 13.5, color: COL.ink2, lineHeight: 20, marginTop: 6 },
+  emojiBlock: { width: 70, height: 70, borderRadius: 8, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
+  cardFooter: { flexDirection: 'row', alignItems: 'center', gap: 16, marginTop: 12 },
+  stat: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  statTxt: { fontSize: 12.5, color: COL.ink3 },
   empty: { alignItems: 'center', paddingTop: 80, gap: 12 },
-  emptyTxt: { fontSize: 15, color: '#BDBDBD' },
-  fab: { position: 'absolute', bottom: 16, right: 16, flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#FF6F0F', paddingVertical: 12, paddingHorizontal: 18, borderRadius: 28, elevation: 6, shadowColor: '#FF6F0F', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.35, shadowRadius: 8 },
-  fabTxt: { fontSize: 15, fontWeight: '700', color: '#fff' },
+  emptyTxt: { fontSize: 15, color: COL.ink3 },
+  fab: { position: 'absolute', right: 16, bottom: 16, width: 56, height: 56, borderRadius: 28, backgroundColor: COL.primary, alignItems: 'center', justifyContent: 'center', shadowColor: COL.primary, shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.45, shadowRadius: 16, elevation: 8 },
 });

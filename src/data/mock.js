@@ -1,66 +1,64 @@
-export const CATEGORIES = [
-  { id: 'all', label: '전체' },
-  { id: 'digital', label: '디지털기기' },
-  { id: 'appliance', label: '생활가전' },
-  { id: 'furniture', label: '가구/인테리어' },
-  { id: 'sports', label: '스포츠/레저' },
-  { id: 'women', label: '여성의류' },
-  { id: 'men', label: '남성의류' },
-  { id: 'game', label: '게임/취미' },
-  { id: 'beauty', label: '뷰티/미용' },
-  { id: 'book', label: '도서/음반' },
-  { id: 'plant', label: '식물' },
-  { id: 'etc', label: '기타' },
+export const COL = {
+  primary: '#FF7A55',
+  primaryDark: '#E5613D',
+  primarySoft: '#FFEDE5',
+  bg: '#FFFCFA',
+  surface: '#FFFFFF',
+  ink: '#1A1410',
+  ink2: '#5A4A42',
+  ink3: '#9A8E87',
+  line: '#F1ECE8',
+  lineSoft: '#F8F5F2',
+  badgeRed: '#FF4D4F',
+  good: '#3FB976',
+};
+
+export const CATEGORIES = ['전체','디지털','가구/인테리어','패션잡화','유아동','뷰티/미용','스포츠','식물','도서','취미/게임'];
+
+export const PRODUCTS = [
+  { id:'p1', emoji:'🪑', bg:'#FFD8C8', title:'북유럽 원목 의자', location:'망원동', timeAgo:12, price:45000, hearts:8, chats:3, views:124, status:'sale', seller:'동네친구', sellerEmoji:'🦊', mannerTemp:39.2, desc:'이사가서 정리하는 의자입니다. 사용감 거의 없어요. 직접 보러오시면 좋아요!' },
+  { id:'p2', emoji:'👟', bg:'#C8E6C9', title:'나이키 운동화 270mm', location:'연남동', timeAgo:38, price:35000, hearts:14, chats:5, views:287, status:'sale', seller:'런닝맨', sellerEmoji:'🐯', mannerTemp:41.5, desc:'두 번 신고 사이즈가 안 맞아 판매해요. 상태 좋습니다.' },
+  { id:'p3', emoji:'📱', bg:'#FFE0B2', title:'아이패드 미니 6세대', location:'망원동', timeAgo:90, price:380000, hearts:32, chats:11, views:692, status:'reserved', seller:'책읽는곰', sellerEmoji:'🐻', mannerTemp:44.0, desc:'풀박스 + 케이스 포함. 스크래치 거의 없습니다. 충전기 미사용.' },
+  { id:'p4', emoji:'🪴', bg:'#DCEDC8', title:'몬스테라 알보 화분', location:'합정동', timeAgo:180, price:80000, hearts:21, chats:4, views:410, status:'sale', seller:'플랜트팜', sellerEmoji:'🌿', mannerTemp:42.1, desc:'잘 자라고 있어요. 새 잎 무늬 예쁩니다.' },
+  { id:'p5', emoji:'🧸', bg:'#FFCDD2', title:'곰돌이 인형 (새상품)', location:'서교동', timeAgo:240, price:0, hearts:6, chats:2, views:89, status:'free', seller:'나눔러', sellerEmoji:'🐰', mannerTemp:38.5, desc:'아이가 안 갖고 놀아서 무료로 나눔해요. 직거래만!' },
+  { id:'p6', emoji:'☕', bg:'#D7CCC8', title:'에스프레소 머신 브레빌', location:'망원동', timeAgo:1500, price:290000, hearts:41, chats:9, views:1024, status:'sale', seller:'카페매니아', sellerEmoji:'☕', mannerTemp:45.2, desc:'2년 사용. 청소 잘 했고 작동 완벽합니다.' },
+  { id:'p7', emoji:'🚲', bg:'#B3E5FC', title:'미니벨로 자전거', location:'연남동', timeAgo:2880, price:120000, hearts:18, chats:6, views:540, status:'sale', seller:'바이커', sellerEmoji:'🚴', mannerTemp:40.0, desc:'도시 이동용으로 좋아요. 변속 잘 됩니다.' },
+  { id:'p8', emoji:'💄', bg:'#F8BBD0', title:'디올 립스틱 999 (새것)', location:'서교동', timeAgo:4320, price:32000, hearts:11, chats:3, views:198, status:'sale', seller:'뷰티러버', sellerEmoji:'💖', mannerTemp:39.8, desc:'선물받았는데 색이 안 맞아요. 새 제품입니다.' },
 ];
 
-export const ITEMS = [
-  { id: '1', title: '애플 맥북 프로 M3 14인치 실버', category: 'digital', location: '성수동', timeAgo: '5분 전', price: 2200000, image: 'https://picsum.photos/seed/mac/300/300', likes: 12, chats: 3, isSold: false },
-  { id: '2', title: '이케아 KALLAX 책장 4x4 화이트', category: 'furniture', location: '금호동', timeAgo: '23분 전', price: 45000, image: 'https://picsum.photos/seed/kallax/300/300', likes: 5, chats: 1, isSold: false },
-  { id: '3', title: '나이키 에어포스1 270mm 새상품', category: 'men', location: '왕십리동', timeAgo: '1시간 전', price: 85000, image: 'https://picsum.photos/seed/af1/300/300', likes: 31, chats: 8, isSold: false },
-  { id: '4', title: '다이슨 V15 디텍트 무선청소기', category: 'appliance', location: '행당동', timeAgo: '2시간 전', price: 320000, image: 'https://picsum.photos/seed/dyson/300/300', likes: 18, chats: 4, isSold: true },
-  { id: '5', title: '닌텐도 스위치 모동숲 에디션', category: 'game', location: '옥수동', timeAgo: '3시간 전', price: 280000, image: 'https://picsum.photos/seed/switch/300/300', likes: 9, chats: 2, isSold: false },
-  { id: '6', title: '코베아 4인용 캠핑 텐트 (2회 사용)', category: 'sports', location: '하왕십리동', timeAgo: '4시간 전', price: 150000, image: 'https://picsum.photos/seed/tent/300/300', likes: 7, chats: 0, isSold: false },
-  { id: '7', title: '무인양품 오크 원목 책상 140cm', category: 'furniture', location: '마장동', timeAgo: '5시간 전', price: 0, isFree: true, image: 'https://picsum.photos/seed/desk/300/300', likes: 22, chats: 11, isSold: false },
-  { id: '8', title: 'LG 울트라기어 27인치 QHD 게이밍 모니터', category: 'digital', location: '응봉동', timeAgo: '어제', price: 180000, image: 'https://picsum.photos/seed/monitor/300/300', likes: 14, chats: 5, isSold: false },
-  { id: '9', title: '스탠리 퀜처 40oz 텀블러 (정품)', category: 'etc', location: '성수동', timeAgo: '어제', price: 42000, image: 'https://picsum.photos/seed/stanley/300/300', likes: 33, chats: 6, isSold: false },
-  { id: '10', title: '에어팟 프로 2세대 USB-C (미개봉)', category: 'digital', location: '금호동', timeAgo: '2일 전', price: 230000, image: 'https://picsum.photos/seed/airpods/300/300', likes: 45, chats: 12, isSold: false },
-];
-
-export const COMMUNITY_CATEGORIES = [
-  { id: 'all', label: '전체' },
-  { id: 'question', label: '동네질문' },
-  { id: 'restaurant', label: '동네맛집' },
-  { id: 'daily', label: '일상' },
-  { id: 'lost', label: '분실·실종' },
-];
+export const COMMUNITY_CATEGORIES = ['전체','동네질문','동네소식','같이해요','동네분실센터','해주세요'];
 
 export const POSTS = [
-  { id: '1', category: 'question', title: '성수동 자전거 수리 잘하는 곳 있나요?', preview: '접이식 자전거 체인이 끊어졌는데 근처 수리점 추천 부탁드려요!', image: 'https://picsum.photos/seed/bike/200/200', author: '왕십리고양이', location: '왕십리동', timeAgo: '3분 전', likes: 4, comments: 7 },
-  { id: '2', category: 'restaurant', title: '성수동 골목 칼국수집 진짜 맛있어요 🍜', preview: '카페거리 골목 안쪽에 있는데 국물이 일품이에요. 줄 서서 먹을 만함!', image: 'https://picsum.photos/seed/noodle/200/200', author: '성수미식가', location: '성수동', timeAgo: '15분 전', likes: 31, comments: 12 },
-  { id: '3', category: 'daily', title: '오늘 응봉산 노을 너무 예뻤어요', preview: '퇴근하다 찍었는데 이렇게 예쁠 줄 몰랐어요. 다들 한번씩 올라가 보세요!', image: 'https://picsum.photos/seed/sunset/200/200', author: '응봉산뷰', location: '응봉동', timeAgo: '32분 전', likes: 88, comments: 23 },
-  { id: '4', category: 'lost', title: '검은 고양이 잃어버렸어요 😢', preview: '어제 저녁 행당동 근처에서 잃어버렸습니다. 이름은 까만이, 빨간 방울 달려있어요.', image: null, author: '행당동주민', location: '행당동', timeAgo: '1시간 전', likes: 12, comments: 18 },
-  { id: '5', category: 'restaurant', title: '금호동 새로 생긴 베이커리 후기', preview: '크루아상이 진짜 맛있어요. 오전 11시면 다 팔리니까 일찍 가세요!', image: 'https://picsum.photos/seed/bakery/200/200', author: '금호빵순이', location: '금호동', timeAgo: '3시간 전', likes: 47, comments: 15 },
+  { id:'po1', emoji:'🐶', bg:'#FFD8C8', cat:'동네질문', author:'망원댕댕이', title:'망원시장 근처 24시간 동물병원 아시는 분?', body:'강아지가 자꾸 기침을 해서요. 추천해주세요 🥺', timeAgo:8, comments:23, likes:14 },
+  { id:'po2', emoji:'🥖', bg:'#FFE0B2', cat:'동네소식', author:'빵순이', title:'망원역 1번 출구 새 빵집 오픈했어요!', body:'소금빵이 진짜 맛있어요. 오픈 기념 1+1 한대요.', timeAgo:35, comments:47, likes:89 },
+  { id:'po3', emoji:'🎾', bg:'#DCEDC8', cat:'같이해요', author:'주말테니스', title:'주말 아침 테니스 같이 치실 분 구해요', body:'토요일 7-9시 망원한강공원에서 함께해요. 초보 환영!', timeAgo:180, comments:12, likes:28 },
+  { id:'po4', emoji:'🔑', bg:'#B3E5FC', cat:'동네분실센터', author:'잃어버린열쇠', title:'망원초 근처에서 빨간 키링 보신 분?', body:'오늘 오후에 잃어버렸어요. 보시면 연락 부탁드려요.', timeAgo:240, comments:5, likes:3 },
+  { id:'po5', emoji:'🌸', bg:'#F8BBD0', cat:'동네소식', author:'봄꽃놀이', title:'망원유수지에 벚꽃 만개했어요!', body:'오늘 산책 다녀왔는데 정말 예뻐요. 사진 첨부합니다 🌸', timeAgo:720, comments:34, likes:156 },
 ];
 
 export const CHATS = [
-  { id: '1', partner: '성수동철수', avatar: 'https://picsum.photos/seed/u1/100/100', lastMsg: '네 직거래 가능하신가요?', time: '방금', unread: 2, item: { title: '맥북 프로 M3', price: 2200000, image: 'https://picsum.photos/seed/mac/80/80' } },
-  { id: '2', partner: '왕십리영희', avatar: 'https://picsum.photos/seed/u2/100/100', lastMsg: '내일 오전에 연락드릴게요!', time: '12분', unread: 0, item: { title: 'KALLAX 책장', price: 45000, image: 'https://picsum.photos/seed/kallax/80/80' } },
-  { id: '3', partner: '금호동민준', avatar: 'https://picsum.photos/seed/u3/100/100', lastMsg: '가격 네고 가능할까요?', time: '1시간', unread: 1, item: { title: '에어포스1', price: 85000, image: 'https://picsum.photos/seed/af1/80/80' } },
-  { id: '4', partner: '행당동수연', avatar: 'https://picsum.photos/seed/u4/100/100', lastMsg: '좋아요~ 내일 봬요!', time: '어제', unread: 0, item: { title: '다이슨 V15', price: 320000, image: 'https://picsum.photos/seed/dyson/80/80' } },
-  { id: '5', partner: '옥수동지훈', avatar: 'https://picsum.photos/seed/u5/100/100', lastMsg: '아직 판매 중인가요?', time: '3일', unread: 0, item: { title: '닌텐도 스위치', price: 280000, image: 'https://picsum.photos/seed/switch/80/80' } },
+  { id:'c1', name:'동네친구', emoji:'🦊', bg:'#FFD8C8', lastMsg:'내일 오후 2시에 만나요!', timeAgo:5, unread:2, online:true, item:{ title:'북유럽 원목 의자', price:45000, emoji:'🪑', bg:'#FFD8C8' } },
+  { id:'c2', name:'책읽는곰', emoji:'🐻', bg:'#FFE0B2', lastMsg:'아이패드 케이스 색상은 뭔가요?', timeAgo:32, unread:1, online:false, item:{ title:'아이패드 미니 6세대', price:380000, emoji:'📱', bg:'#FFE0B2' } },
+  { id:'c3', name:'런닝맨', emoji:'🐯', bg:'#C8E6C9', lastMsg:'네 가능합니다 :)', timeAgo:120, unread:0, online:true, item:{ title:'나이키 운동화 270mm', price:35000, emoji:'👟', bg:'#C8E6C9' } },
+  { id:'c4', name:'카페매니아', emoji:'☕', bg:'#D7CCC8', lastMsg:'사진 한 장만 더 보내드릴게요', timeAgo:1440, unread:0, online:false, item:{ title:'에스프레소 머신 브레빌', price:290000, emoji:'☕', bg:'#D7CCC8' } },
+  { id:'c5', name:'플랜트팜', emoji:'🌿', bg:'#DCEDC8', lastMsg:'거래 잘 부탁드려요!', timeAgo:2880, unread:0, online:false, item:{ title:'몬스테라 알보 화분', price:80000, emoji:'🪴', bg:'#DCEDC8' } },
 ];
 
 export const MESSAGES = {
-  '1': [
-    { id: 'm1', text: '안녕하세요! 맥북 아직 판매 중인가요?', isMine: false, time: '오후 2:10' },
-    { id: 'm2', text: '네 맞아요! 아직 판매 중입니다 :)', isMine: true, time: '오후 2:12' },
-    { id: 'm3', text: '상태가 어떤가요? 스크래치는 없나요?', isMine: false, time: '오후 2:13' },
-    { id: 'm4', text: '거의 새것이에요. 사용한 지 6개월이고 스크래치 없습니다!', isMine: true, time: '오후 2:14' },
-    { id: 'm5', text: '네 직거래 가능하신가요?', isMine: false, time: '오후 2:15' },
-  ],
-  '2': [
-    { id: 'm1', text: '책장 상태 어떤가요?', isMine: false, time: '오전 10:00' },
-    { id: 'm2', text: '거의 새것이에요! 스크래치 없습니다', isMine: true, time: '오전 10:05' },
-    { id: 'm3', text: '내일 오전에 연락드릴게요!', isMine: false, time: '오전 10:20' },
+  c1:[
+    { from:'them', text:'안녕하세요! 의자 아직 판매 중인가요?', t:1430 },
+    { from:'me',   text:'네 판매 중이에요!', t:1428 },
+    { from:'them', text:'내일 오후 2시에 만나요!', t:5 },
   ],
 };
+
+export function timeAgo(m) {
+  if (m < 60) return `${m}분 전`;
+  if (m < 1440) return `${Math.floor(m/60)}시간 전`;
+  return `${Math.floor(m/1440)}일 전`;
+}
+
+export function won(n) {
+  if (n === 0) return '나눔';
+  return n.toLocaleString('ko-KR') + '원';
+}

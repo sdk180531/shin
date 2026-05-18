@@ -3,6 +3,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { COL } from '../data/mock';
 
 import HomeScreen from '../screens/HomeScreen';
 import ItemDetailScreen from '../screens/ItemDetailScreen';
@@ -34,10 +35,10 @@ function ChatNav() {
 }
 
 const TABS = [
-  { name: 'HomeTab',    label: '홈',      component: HomeNav,        icon: 'home',         outline: 'home-outline' },
-  { name: 'Community', label: '동네생활', component: CommunityScreen, icon: 'newspaper',    outline: 'newspaper-outline' },
-  { name: 'ChatTab',   label: '채팅',     component: ChatNav,         icon: 'chatbubble',   outline: 'chatbubble-outline' },
-  { name: 'MyDaangn', label: '나의당근', component: MyDaangnScreen,  icon: 'person',       outline: 'person-outline' },
+  { name: 'HomeTab',    label: '홈',      component: HomeNav,        icon: 'home',      outline: 'home-outline' },
+  { name: 'Community', label: '동네생활', component: CommunityScreen, icon: 'newspaper', outline: 'newspaper-outline' },
+  { name: 'ChatTab',   label: '채팅',     component: ChatNav,         icon: 'chatbubble',outline: 'chatbubble-outline' },
+  { name: 'MyDaangn', label: '나의당근', component: MyDaangnScreen,  icon: 'person',    outline: 'person-outline' },
 ];
 
 export default function Navigator() {
@@ -48,15 +49,15 @@ export default function Navigator() {
         const tab = TABS.find(t => t.name === route.name);
         return {
           headerShown: false,
-          tabBarActiveTintColor: '#FF6F0F',
-          tabBarInactiveTintColor: '#9E9E9E',
-          tabBarLabelStyle: { fontSize: 11, fontWeight: '500', marginBottom: 2 },
+          tabBarActiveTintColor: COL.primary,
+          tabBarInactiveTintColor: COL.ink3,
+          tabBarLabelStyle: { fontSize: 10.5, fontWeight: '500', marginBottom: 2, letterSpacing: -0.2 },
           tabBarStyle: {
-            backgroundColor: '#fff',
-            borderTopWidth: 0.5,
-            borderTopColor: '#E5E5E5',
-            height: 52 + insets.bottom,
-            paddingBottom: insets.bottom,
+            backgroundColor: COL.surface,
+            borderTopWidth: 1,
+            borderTopColor: COL.line,
+            height: 60 + insets.bottom,
+            paddingBottom: insets.bottom || 4,
             paddingTop: 6,
           },
           tabBarIcon: ({ focused, color }) => (
